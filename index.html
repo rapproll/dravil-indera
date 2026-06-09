@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>DRAVIL: Indera Survival</title>
+  <meta name="description" content="BERTAHAN. BERJUANG. JANGAN JADI DRAVIL.">
+  <meta property="og:title" content="DRAVIL: Indera Survival">
+  <meta property="og:description" content="Survival horror set di Desa Indera. Novel, manga & anime.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ADMIN BAR -->
+<div id="adminBar" class="admin-bar hidden">
+  ⚡ ADMIN MODE
+  <button onclick="app.showPage('admin')">Panel Admin</button>
+  <button onclick="auth.logout()">Log Keluar</button>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo" data-page="home" onclick="app.showPage('home')">
+      DR<span>A</span>VIL
+    </div>
+    <nav>
+      <button data-page="home" onclick="app.showPage('home')">Utama</button>
+      <button data-page="library" onclick="app.showPage('library'); app.loadChapterList(app.currentType)">Baca</button>
+    </nav>
+    <button class="header-login" onclick="document.getElementById('loginModal').classList.remove('hidden')" id="loginBtn">
+      Login
+    </button>
+  </div>
+</header>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home" class="page active">
+
+  <!-- BANNER SLIDER -->
+  <div class="banner-wrap">
+    <div id="bannerSlider">
+      <!-- Default banner using cover image -->
+      <div class="banner-slide active" style="background-image:url('assets/banner.jpg')">
+        <div class="banner-overlay"></div>
+        <div class="banner-text">
+          <h2>DRAVIL: INDERA SURVIVAL</h2>
+          <p>Bertahan. Berjuang. Jangan Jadi Dravil.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COVER + INFO -->
+  <div class="cover-section">
+    <div class="cover-img">
+      <img src="assets/cover.jpg" alt="DRAVIL Cover" loading="lazy">
+    </div>
+    <div class="cover-info">
+      <h1>DRAVIL</h1>
+      <div class="subtitle">Indera Survival</div>
+      <div class="tagline">Bertahan. Berjuang. Jangan Jadi Dravil.</div>
+      <div class="genre-tags">
+        <span class="genre-tag">Survival</span>
+        <span class="genre-tag">Action</span>
+        <span class="genre-tag">Comedy</span>
+        <span class="genre-tag">Sad</span>
+        <span class="genre-tag">Horror</span>
+      </div>
+      <button class="btn-read" onclick="app.showPage('library'); app.loadChapterList('novel')">
+        Mula Baca
+      </button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SINOPSIS -->
+  <div class="synopsis-section">
+    <div class="section-title">Sinopsis</div>
+    <p class="synopsis-text">
+      Di Desa Indera, tahun 2023 bermula dengan harapan selepas Covid-19 berlalu. Penduduk bebas keluar, anak-anak bermain seperti biasa. Namun pada hari pertama itu juga, wabak baharu melanda — virus mematikan yang menghidupkan semula mereka yang telah pergi, tanpa kesedaran, hanya dengan satu tujuan: <em>jantung manusia</em>. Mereka memanggil pesakit itu <strong>Dravil</strong>.
+    </p>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-section mt">
+    <div class="section-title">Progress</div>
+    <div id="progressList">
+      <div class="progress-item">
+        <span class="progress-label">Novel — Bab 2</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" style="width:40%"></div>
+        </div>
+        <span class="progress-percent">40%</span>
+      </div>
+      <div class="progress-item">
+        <span class="progress-label">Manga</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" style="width:0%"></div>
+        </div>
+        <span class="progress-percent">0%</span>
+      </div>
+      <div class="progress-item">
+        <span class="progress-label">Anime</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" style="width:0%"></div>
+        </div>
+        <span class="progress-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:2rem"></div>
+</div>
+
+<!-- ===== LIBRARY PAGE ===== -->
+<div id="page-library" class="page">
+  <div class="library-wrap">
+    <div class="section-title">Pilih Adaptasi</div>
+    <div class="type-tabs">
+      <button class="type-tab active" data-type="novel" onclick="setType('novel',this)">Novel</button>
+      <button class="type-tab" data-type="manga" onclick="setType('manga',this)">
+        Manga <span class="soon-badge">Soon</span>
+      </button>
+      <button class="type-tab" data-type="anime" onclick="setType('anime',this)">
+        Anime <span class="soon-badge">Soon</span>
+      </button>
+    </div>
+    <div id="chapterList">
+      <p class="empty-msg">Memuatkan...</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== READER PAGE ===== -->
+<div id="page-reader" class="page">
+  <div class="reader-wrap">
+    <button class="reader-back" onclick="app.showPage('library'); app.loadChapterList(app.currentType)">
+      Kembali
+    </button>
+    <div id="readerTitle"></div>
+    <div id="readerContent"></div>
+
+    <!-- COMMENTS -->
+    <div class="comments-section">
+      <h3>💬 Komen</h3>
+      <div class="comment-form">
+        <input type="text" id="commentName" placeholder="Nama kamu" maxlength="30">
+        <textarea id="commentText" placeholder="Tulis komen..." rows="3" maxlength="500"></textarea>
+        <button onclick="app.submitComment()">Hantar</button>
+      </div>
+      <div id="commentsList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN PAGE ===== -->
+<div id="page-admin" class="page">
+  <div class="admin-wrap">
+    <div class="section-title" style="margin-bottom:1rem">Panel Admin</div>
+
+    <!-- Upload Chapter -->
+    <div class="admin-section">
+      <h3>📖 Upload Bab</h3>
+      <select id="uploadType">
+        <option value="novel">Novel</option>
+        <option value="manga">Manga (letak URL gambar, 1 baris = 1 halaman)</option>
+        <option value="anime">Anime (letak link embed)</option>
+      </select>
+      <input type="number" id="uploadNum" placeholder="Nombor Bab (cth: 1)">
+      <input type="text" id="uploadTitle" placeholder="Tajuk Bab">
+      <textarea id="uploadContent" placeholder="Kandungan bab..." rows="8"></textarea>
+      <button onclick="adminUploadChapter()">Upload</button>
+    </div>
+
+    <!-- Banner -->
+    <div class="admin-section">
+      <h3>🖼️ Tambah Banner</h3>
+      <input type="text" id="bannerUrl" placeholder="URL gambar (catbox link)">
+      <input type="text" id="bannerTitle" placeholder="Tajuk banner (optional)">
+      <button onclick="adminAddBanner()">Tambah Banner</button>
+    </div>
+
+    <!-- Progress -->
+    <div class="admin-section">
+      <h3>📊 Update Progress</h3>
+      <input type="text" id="progLabel" placeholder="Label (cth: Novel Bab 3)">
+      <input type="number" id="progPercent" placeholder="Peratus (0-100)" min="0" max="100">
+      <button onclick="adminAddProgress()">Update</button>
+    </div>
+
+    <!-- Owner only: Add Admin -->
+    <div class="admin-section" id="ownerTools" style="display:none">
+      <h3>👑 Tambah Admin (Owner Only)</h3>
+      <input type="email" id="newAdminEmail" placeholder="Email admin">
+      <input type="password" id="newAdminPassword" placeholder="Password admin">
+      <button onclick="ownerAddAdmin()">Tambah Admin</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div id="loginModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('loginModal').classList.add('hidden')">✕</button>
+    <h2>LOGIN</h2>
+    <p>Owner guna nombor WhatsApp. Admin guna email.</p>
+
+    <div class="tab-toggle">
+      <button class="tab-btn active" onclick="switchLoginTab('owner', this)">Owner</button>
+      <button class="tab-btn" onclick="switchLoginTab('admin', this)">Admin</button>
+    </div>
+
+    <!-- Owner OTP Login -->
+    <div id="ownerLoginForm">
+      <div class="login-form" id="ownerStep1">
+        <input type="tel" id="ownerPhone" value="60193081308" readonly style="opacity:0.5">
+        <button onclick="requestOwnerOTP()">Hantar OTP ke WhatsApp</button>
+      </div>
+      <div class="login-form hidden" id="ownerStep2">
+        <input type="number" id="otpInput" placeholder="Masukkan 6 digit OTP">
+        <button onclick="verifyOwnerOTP()">Sahkan OTP</button>
+      </div>
+    </div>
+
+    <!-- Admin Email Login -->
+    <div id="adminLoginForm" style="display:none">
+      <div class="login-form">
+        <input type="email" id="adminEmail" placeholder="Email admin">
+        <input type="password" id="adminPassword" placeholder="Password">
+        <button onclick="loginAdmin()">Log Masuk</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/otp.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Init app
+  document.addEventListener('DOMContentLoaded', () => app.init());
+
+  function setType(type, el) {
+    app.currentType = type;
+    document.querySelectorAll('.type-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    app.loadChapterList(type);
+  }
+
+  function switchLoginTab(tab, el) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('ownerLoginForm').style.display = tab === 'owner' ? 'block' : 'none';
+    document.getElementById('adminLoginForm').style.display = tab === 'admin' ? 'block' : 'none';
+  }
+
+  async function requestOwnerOTP() {
+    const btn = document.querySelector('#ownerStep1 button');
+    btn.textContent = 'Menghantar...';
+    btn.disabled = true;
+    await window.fonnte.requestOTP(window.fonnte.OWNER_NUMBER);
+    document.getElementById('ownerStep1').classList.add('hidden');
+    document.getElementById('ownerStep2').classList.remove('hidden');
+    showToast('OTP dihantar ke WhatsApp kamu! ✅', 'success');
+  }
+
+  async function verifyOwnerOTP() {
+    const otp = document.getElementById('otpInput').value.trim();
+    const result = await auth.loginOwner(otp);
+    if (result.error) return showToast(result.error, 'error');
+    document.getElementById('loginModal').classList.add('hidden');
+    document.getElementById('loginBtn').textContent = 'Owner ✓';
+    document.getElementById('adminBar').classList.remove('hidden');
+    document.getElementById('ownerTools').style.display = 'block';
+    showToast('Selamat datang, Owner! 👑', 'success');
+  }
+
+  async function loginAdmin() {
+    const email = document.getElementById('adminEmail').value.trim();
+    const password = document.getElementById('adminPassword').value;
+    const result = await auth.loginAdmin(email, password);
+    if (result.error) return showToast(result.error, 'error');
+    document.getElementById('loginModal').classList.add('hidden');
+    document.getElementById('loginBtn').textContent = 'Admin ✓';
+    document.getElementById('adminBar').classList.remove('hidden');
+    showToast('Selamat datang, Admin! ⚡', 'success');
+  }
+</script>
+</body>
+</html>
